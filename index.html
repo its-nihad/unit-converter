@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeasureX – Unit converter</title>
+<meta name="description" content="MeasureX converts length, mass, temperature, volume, speed, area, time and data units instantly.">
+<style>
+:root{--bg:#eef2f5;--ink:#12202b;--mute:#586979;--blue:#1f4fd8;--sig:#ffc531;--on:#fff;--tick:#12202b}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1620;--ink:#e6eef5;--mute:#8fa2b3;--blue:#7fa2ff;--sig:#ffc531;--on:#0e1620;--tick:#e6eef5}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,96px);max-width:1100px;width:100%;margin:0 auto}
+h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:800;letter-spacing:-.045em;line-height:.95}
+h1 span{color:var(--blue)}
+p{font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--mute);max-width:34em;margin-top:20px;line-height:1.5}
+.ruler{height:56px;margin:36px 0 8px;position:relative;color:var(--tick);
+background:
+ repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 80px) 0 0/100% 56px no-repeat,
+ repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 40px) 0 0/100% 36px no-repeat,
+ repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 8px) 0 0/100% 18px no-repeat;
+border-top:2px solid currentColor;opacity:.9}
+.ruler::after{content:"";position:absolute;top:-2px;left:0;width:0;height:56px;border-left:4px solid var(--sig);animation:sweep 1.6s cubic-bezier(.2,.8,.2,1) .2s forwards}
+@keyframes sweep{to{left:min(100%,720px)}}
+.cta{display:inline-block;margin-top:28px;background:var(--blue);color:var(--on);font-weight:700;font-size:1.1rem;padding:16px 30px;border-radius:12px;text-decoration:none;transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.tags li{list-style:none;border:1.5px solid var(--mute);color:var(--mute);border-radius:99px;padding:6px 14px;font-size:.9rem}
+ul{padding:0}
+footer{padding:20px clamp(24px,6vw,96px);color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.ruler::after{animation:none;left:60%}.cta{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Measure<span>X</span></h1>
+  <div class="ruler" aria-hidden="true"></div>
+  <p>Convert units in one step. Type a number, pick two units, and read the answer as you type.</p>
+  <a class="cta" href="home.html">Open the converter</a>
+  <ul class="tags" aria-label="Supported categories">
+    <li>Length</li><li>Mass</li><li>Temperature</li><li>Volume</li><li>Speed</li><li>Area</li><li>Time</li><li>Data</li>
+  </ul>
+</main>
+<footer>MeasureX runs entirely in your browser. Nothing is sent or stored.</footer>
+</body>
+</html>
